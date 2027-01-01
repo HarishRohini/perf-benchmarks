@@ -14,9 +14,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JAVA = os.path.join(os.environ["JAVA_HOME"], "bin", "java") if os.environ.get("JAVA_HOME") else "java"
+# UsePerfData is a monitoring file in /tmp that the tests do not need, and it can print warnings.
 CPP = [os.path.join(ROOT, "build", "store_runner")]
 CHECKED = [os.path.join(ROOT, "build", "store_runner_checked")]
-JVM = [JAVA, "-cp", os.path.join(ROOT, "build", "java"), "kv.StoreRunner"]
+JVM = [JAVA, "-XX:-UsePerfData", "-cp", os.path.join(ROOT, "build", "java"), "kv.StoreRunner"]
 RUNNERS = [("C++ standard", CPP, "standard"), ("C++ tuned", CPP, "tuned"),
            ("C++ standard, memory checks", CHECKED, "standard"), ("C++ tuned, memory checks", CHECKED, "tuned"),
            ("Java standard", JVM, "standard"), ("Java tuned", JVM, "tuned")]

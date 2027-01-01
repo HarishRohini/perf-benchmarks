@@ -3,4 +3,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends g++ python3 && 
 WORKDIR /kv-store
 COPY . .
 RUN scripts/build.sh
-CMD ["python3", "tests/run.py"]
+CMD ["sh", "-c", "python3 tests/run.py && python3 tests/server.py"]

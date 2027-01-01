@@ -2,7 +2,7 @@
 
 The same in-memory key-value store, written in C++20 and Java 25, and compared on speed, CPU and memory while limited to 64 MB.
 
-**Status:** steps 1 and 2 of 5 are done. The four stores pass their shared tests, and the [direct benchmark results](results/direct.md) are in. Nothing has been tested over TCP or under the 64 MB limit yet.
+**Status:** steps 1 to 3 of 5 are done. The stores and both TCP servers pass their shared tests, and the [direct benchmark results](results/direct.md) are in. Nothing has been timed over TCP or under the 64 MB limit yet.
 
 ## What gets built
 
@@ -27,10 +27,15 @@ Plain text over TCP, so it can be tried by hand with `nc`.
 | `SET <key> <length>`, then the value on the next line | `OK` |
 | `GET <key>` | `VALUE <length>`, then the value on the next line, or `NOT_FOUND` |
 | `DEL <key>` | `OK` or `NOT_FOUND` |
-| `STATS` | Entries held, data size and evictions |
+| `STATS` | `STATS entries=<n> data_bytes=<n> evictions=<n>` |
 | Anything else | `ERROR <reason>` |
 
-Sending the length first lets a value contain anything, including spaces and line breaks.
+Sending the length first lets a value contain anything, including spaces and line breaks. The details:
+
+- Keys are 1 to 250 bytes with no spaces. Values are up to 1 MB and are followed by a line break.
+- A client can send many requests without waiting. Replies come back in the same order.
+- After most errors the connection carries on. If a mistake in a `SET` or an overlong line hides where the request ends, the server replies and then closes the connection.
+- A client that asks for a lot but reads slowly is paused once 256 KB of replies are waiting, so it cannot fill the server's memory or hold up other clients.
 
 ### The four stores
 
@@ -180,7 +185,7 @@ Each step is pushed to `main` once its tests pass.
 
 1. **Done:** the four stores, checked by one shared set of tests. Run them with `scripts/test.sh`, which needs only Docker
 2. **Done:** the direct benchmark, with no network. Run it with `scripts/bench.sh`
-3. The two TCP servers, checked by one shared set of protocol tests
+3. **Done:** the two TCP servers, checked by one shared set of protocol tests, which `scripts/test.sh` also runs
 4. The load client, including the CPU and memory readings
 5. The full runs, charts and a README with the results
 
