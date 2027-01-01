@@ -9,6 +9,7 @@
 //       --rate R          requests per second in total. Without it, sends as fast as the server answers.
 //       --gets PERCENT    default 80. The rest are SETs.
 //       --fill-misses     after a GET finds nothing, SET that key, as an application using a cache would
+//       --seed N          default 1. The same seed sends exactly the same requests, so a warm-up needs its own.
 //       --series MS       also report how many replies arrived in each period of this length
 //
 // --value mixed gives each SET a random size from 16 bytes to 4 KB.
@@ -128,7 +129,7 @@ private:
 struct Options {
     int port = 0, connections = 50, threads = 2, pipeline = 1, gets = 80, series_ms = 0;
     std::size_t value = 0;  // 0 means mixed
-    std::uint64_t keys = 0;
+    std::uint64_t keys = 0, seed = 1;
     double seconds = 0, rate = 0;
     bool fill_misses = false, preload = false;
 };
@@ -159,7 +160,7 @@ struct Connection {
 class Worker {
 public:
     Worker(const Options& options, const Zipf* zipf, const std::string& values, int index)
-        : o_(options), zipf_(zipf), values_(values), random_{static_cast<std::uint64_t>(1000 + index)}, index_(index) {
+        : o_(options), zipf_(zipf), values_(values), random_{o_.seed * 1000 + static_cast<std::uint64_t>(index)}, index_(index) {
         // Spread popular ranks over the key space with a step that shares no factor with its size.
         step_ = static_cast<std::uint64_t>(o_.keys * 0.618) + 1;
         while (std::gcd(step_, o_.keys) != 1) ++step_;
@@ -404,6 +405,7 @@ Options parse(int argc, char** argv) {
         if (name == "--port") o.port = std::stoi(v);
         else if (name == "--value") o.value = v == "mixed" ? 0 : std::stoul(v);
         else if (name == "--keys") o.keys = std::stoull(v);
+        else if (name == "--seed") o.seed = std::stoull(v);
         else if (name == "--seconds") o.seconds = std::stod(v);
         else if (name == "--connections") o.connections = std::stoi(v);
         else if (name == "--threads") o.threads = std::stoi(v);

@@ -55,6 +55,13 @@ def filled_misses(port):
     assert code == 0 and 0.2 < got["hits"] / got["gets"] < 0.95, got
 
 
+def new_seeds(port):
+    # With plenty of keys still unseen, a new seed must not repeat the requests that came before.
+    code, got = client("run", port, keys=10_000_000, value=16, seconds=0.5, fill_misses=True, seed=5)
+    code, got = client("run", port, keys=10_000_000, value=16, seconds=0.5, fill_misses=True, seed=6)
+    assert code == 0 and 0.2 < got["hits"] / got["gets"] < 0.95, got
+
+
 def fake_server(answer):
     listener = socket.create_server(("127.0.0.1", 0))
 
@@ -106,6 +113,7 @@ def vanishing_server():
 def main():
     tests = [("normal use", lambda: real_server(10**9, normal_use)), ("other sizes", lambda: real_server(10**8, other_sizes)),
              ("filled misses", lambda: real_server(10**8, filled_misses)),
+             ("new seeds", lambda: real_server(10**8, new_seeds)),
              ("frozen server", frozen_server), ("lying server", lying_server), ("vanishing server", vanishing_server)]
     failures = 0
     for name, test in tests:
