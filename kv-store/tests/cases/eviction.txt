@@ -1,0 +1,28 @@
+# Each entry is 2 bytes, so a budget of 6 holds three.
+budget 6
+SET a 1 -> OK
+SET b 2 -> OK
+SET c 3 -> OK
+STATS -> 3 6 0
+# Reading "a" makes "b" the least recently used.
+GET a -> 1
+SET d 4 -> OK
+GET b -> NOT_FOUND
+KEYS -> c a d
+STATS -> 3 6 1
+# Writing also counts as use.
+SET c 5 -> OK
+KEYS -> a d c
+# A miss changes nothing.
+GET b -> NOT_FOUND
+KEYS -> a d c
+# A bigger value can push out several entries, but never itself.
+SET c 99999 -> OK
+KEYS -> c
+STATS -> 1 6 3
+# Too big to ever fit: refused, and the old value stays.
+SET c 999999 -> REJECTED
+GET c -> 99999
+# A delete is not an eviction.
+DEL c -> OK
+STATS -> 0 0 3

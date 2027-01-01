@@ -2,7 +2,7 @@
 
 The same in-memory key-value store, written in C++20 and Java 25, and compared on speed, CPU and memory while limited to 64 MB.
 
-**Status:** plan only. No code has been written yet.
+**Status:** step 1 of 5 is done. The four stores are written and pass their shared tests. Nothing has been benchmarked yet.
 
 ## What gets built
 
@@ -15,7 +15,7 @@ The same in-memory key-value store, written in C++20 and Java 25, and compared o
        └─── reads CPU and memory use ─────┘
 ```
 
-- **Server:** one thread handles every connection, so locking plays no part in the comparison.
+- **Server:** one thread runs an event loop that handles every connection, so locking plays no part in the comparison. It waits for connections with data, reads them, runs each complete request and sends the replies. C++ uses `epoll` directly, and Java uses an NIO `Selector`, which uses `epoll` on Linux. Neither uses a networking library.
 - **Load client:** one C++ program drives both servers. A client with garbage collection pauses of its own would distort the slowest response times.
 
 ### Protocol
@@ -173,7 +173,7 @@ Running it will need only Docker, so it should work on a Mac as well as Linux. T
 
 Each step is pushed to `main` once its tests pass.
 
-1. The four stores, checked by one shared set of tests
+1. **Done:** the four stores, checked by one shared set of tests. Run them with `scripts/test.sh`, which needs only Docker
 2. The direct benchmark, with no network
 3. The two TCP servers, checked by one shared set of protocol tests
 4. The load client, including the CPU and memory readings

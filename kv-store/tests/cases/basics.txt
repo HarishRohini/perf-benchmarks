@@ -1,0 +1,15 @@
+# Each line is a command and the result every store must give.
+budget 1000
+GET a -> NOT_FOUND
+SET a 1 -> OK
+GET a -> 1
+SET a 22 -> OK
+GET a -> 22
+STATS -> 1 3 0
+SET empty "" -> OK
+GET empty -> ""
+DEL a -> OK
+DEL a -> NOT_FOUND
+GET a -> NOT_FOUND
+STATS -> 1 5 0
+SET "" x -> REJECTED
