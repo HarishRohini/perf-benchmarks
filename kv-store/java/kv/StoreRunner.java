@@ -30,7 +30,8 @@ public final class StoreRunner {
         Store store = switch (args[0]) {
             case "standard" -> new StandardStore(Long.parseLong(args[1]));
             case "tuned" -> new TunedStore(
-                    Long.parseLong(args[1]), Integer.parseInt(args[2]), Integer.parseInt(args[3]));
+                    Long.parseLong(args[1]), Integer.parseInt(args[2]), Integer.parseInt(args[3]),
+                    Integer.parseInt(args[4]));
             default -> throw new IllegalArgumentException("store must be standard or tuned");
         };
         var in = new BufferedReader(new InputStreamReader(System.in));

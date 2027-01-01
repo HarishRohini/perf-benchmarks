@@ -221,6 +221,7 @@ int main(int argc, char** argv) {
         run<kv::StandardStore>(mode, n, value_bytes, warm, seconds, budget);
     } else {
         run<kv::TunedStore>(mode, n, value_bytes, warm, seconds, budget,
-                            static_cast<std::uint32_t>(n * kv::TunedStore::slots_for(entry)), static_cast<std::uint32_t>(n));
+                            static_cast<std::uint32_t>(n), static_cast<std::uint32_t>(n),
+                            static_cast<std::uint32_t>(kv::TunedStore::slot_bytes_for(entry)));
     }
 }

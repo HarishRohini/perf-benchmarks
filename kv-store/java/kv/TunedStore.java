@@ -11,19 +11,21 @@ import java.util.function.Consumer;
  * for the garbage collector to do. cpp/tuned_store.hpp uses the same layout and algorithms. Keep the two in step.
  *
  * <pre>
- * block:       [ index: one 4-byte slot number per cell ][ slots, 64 bytes each ]
+ * block:       [ index: one 4-byte slot number per cell ][ slots, all the same size ]
  *
- * first slot:  next slot | newer entry | older entry | hash | value length | key length | 42 bytes
+ * first slot:  next slot | newer entry | older entry | hash | value length | key length | payload
  *              0           4             8             12     16             20           22
- * later slots: next slot | 60 bytes
+ * later slots: next slot | payload
  *              0           4
  * </pre>
  *
  * The key and then the value fill the payload bytes, running on into later slots if needed.
+ * The slot size is set at startup. It works best when a typical entry just fits in one slot: smaller slots
+ * split entries into pieces, and larger ones waste space. slotBytesFor() picks that size.
  * Slot numbers start at 1, so 0 means "none". The index uses open addressing with linear probing.
  */
 public final class TunedStore implements Store {
-    private static final int SLOT_BYTES = 64, FIRST_PAYLOAD = 42, NEXT_PAYLOAD = 60;
+    private static final int CACHE_LINE = 64; // slot sizes are a multiple of this
     private static final int NEXT = 0, NEWER = 4, OLDER = 8, HASH = 12, VALUE_LENGTH = 16, KEY_LENGTH = 20;
     private static final int FIRST_START = 22, NEXT_START = 4;
     private static final long MULTIPLIER = 0x9E3779B97F4A7C15L;
@@ -34,7 +36,7 @@ public final class TunedStore implements Store {
 
     private final byte[] block;
     private final long budget;
-    private final int slots, maxEntries, cells, slotsStart;
+    private final int slots, maxEntries, slotBytes, cells, slotsStart;
     private long dataBytes, evictions;
     private int entries, usedSlots;
     private int touchedSlots; // slots handed out at least once
@@ -44,14 +46,17 @@ public final class TunedStore implements Store {
      * budget: the most key and value bytes to hold before evicting.
      * slots and maxEntries fix the size of the block. Running out of either also evicts.
      */
-    public TunedStore(long budget, int slots, int maxEntries) {
+    public TunedStore(long budget, int slots, int maxEntries, int slotBytes) {
         if (slots <= 0 || maxEntries <= 0) throw new IllegalArgumentException("slots and maxEntries must be positive");
+        if (slotBytes <= 0 || slotBytes % CACHE_LINE != 0)
+            throw new IllegalArgumentException("slotBytes must be a multiple of 64");
         long cellCount = (long) maxEntries + maxEntries / 3 + 1;
-        long start = (cellCount * 4 + SLOT_BYTES - 1) / SLOT_BYTES * SLOT_BYTES;
-        this.block = new byte[Math.toIntExact(start + (long) slots * SLOT_BYTES)];
+        long start = (cellCount * 4 + CACHE_LINE - 1) / CACHE_LINE * CACHE_LINE;
+        this.block = new byte[Math.toIntExact(start + (long) slots * slotBytes)];
         this.budget = budget;
         this.slots = slots;
         this.maxEntries = maxEntries;
+        this.slotBytes = slotBytes;
         this.cells = (int) cellCount;
         this.slotsStart = (int) start;
     }
@@ -60,14 +65,14 @@ public final class TunedStore implements Store {
     public boolean set(byte[] key, int keyOffset, int keyLength, byte[] value, int valueOffset, int valueLength) {
         long size = (long) keyLength + valueLength;
         if (keyLength == 0 || keyLength > MAX_KEY_BYTES || size > budget) return false;
-        long needed = slotsFor(size);
+        long needed = slotsFor(size, slotBytes);
         if (needed > slots) return false;
 
         int hash = hashOf(key, keyOffset, keyLength);
         int ref = find(key, keyOffset, keyLength, hash);
         if (ref != 0) {
             long oldSize = sizeOf(ref);
-            if (slotsFor(oldSize) == needed) { // overwrite in place
+            if (slotsFor(oldSize, slotBytes) == needed) { // overwrite in place
                 write(ref, key, keyOffset, keyLength, value, valueOffset, valueLength);
                 dataBytes += size - oldSize;
                 moveToFront(ref);
@@ -98,7 +103,7 @@ public final class TunedStore implements Store {
 
         int left = getInt(ref, VALUE_LENGTH);
         sink.begin(left);
-        int skip = keyLength, start = FIRST_START, room = FIRST_PAYLOAD;
+        int skip = keyLength, start = FIRST_START, room = slotBytes - FIRST_START;
         while (left > 0) {
             if (skip < room) {
                 int n = Math.min(room - skip, left);
@@ -110,7 +115,7 @@ public final class TunedStore implements Store {
             }
             ref = getInt(ref, NEXT);
             start = NEXT_START;
-            room = NEXT_PAYLOAD;
+            room = slotBytes - NEXT_START;
         }
         return true;
     }
@@ -142,8 +147,14 @@ public final class TunedStore implements Store {
         return block.length;
     }
 
-    public static long slotsFor(long size) {
-        return size <= FIRST_PAYLOAD ? 1 : 1 + (size - FIRST_PAYLOAD + NEXT_PAYLOAD - 1) / NEXT_PAYLOAD;
+    /** The smallest slot that holds an entry of this size (key plus value) whole. */
+    public static int slotBytesFor(long size) {
+        return Math.toIntExact((FIRST_START + size + CACHE_LINE - 1) / CACHE_LINE * CACHE_LINE);
+    }
+
+    public static long slotsFor(long size, int slotBytes) {
+        int first = slotBytes - FIRST_START, next = slotBytes - NEXT_START;
+        return size <= first ? 1 : 1 + (size - first + next - 1) / next;
     }
 
     /** Also throws if the links, index or slot counts disagree with each other. */
@@ -166,7 +177,7 @@ public final class TunedStore implements Store {
     }
 
     private int slot(int ref) {
-        return slotsStart + (ref - 1) * SLOT_BYTES;
+        return slotsStart + (ref - 1) * slotBytes;
     }
 
     private int getInt(int ref, int field) {
@@ -227,7 +238,7 @@ public final class TunedStore implements Store {
 
     private boolean keyMatches(int ref, byte[] key, int offset, int length) {
         if (keyLength(ref) != length) return false;
-        int start = FIRST_START, room = FIRST_PAYLOAD;
+        int start = FIRST_START, room = slotBytes - FIRST_START;
         for (int left = length; ; ) {
             int n = Math.min(room, left);
             int at = slot(ref) + start;
@@ -237,20 +248,20 @@ public final class TunedStore implements Store {
             if (left == 0) return true;
             ref = getInt(ref, NEXT);
             start = NEXT_START;
-            room = NEXT_PAYLOAD;
+            room = slotBytes - NEXT_START;
         }
     }
 
     private byte[] keyOf(int ref) {
         byte[] key = new byte[keyLength(ref)];
-        int start = FIRST_START, room = FIRST_PAYLOAD;
+        int start = FIRST_START, room = slotBytes - FIRST_START;
         for (int done = 0; done < key.length; ) {
             int n = Math.min(room, key.length - done);
             System.arraycopy(block, slot(ref) + start, key, done, n);
             done += n;
             ref = getInt(ref, NEXT);
             start = NEXT_START;
-            room = NEXT_PAYLOAD;
+            room = slotBytes - NEXT_START;
         }
         return key;
     }
@@ -270,11 +281,11 @@ public final class TunedStore implements Store {
                 left = valueLength;
                 continue;
             }
-            if (at == SLOT_BYTES) {
+            if (at == slotBytes) {
                 ref = getInt(ref, NEXT);
                 at = NEXT_START;
             }
-            int n = Math.min(SLOT_BYTES - at, left);
+            int n = Math.min(slotBytes - at, left);
             System.arraycopy(part, offset, block, slot(ref) + at, n);
             offset += n;
             left -= n;

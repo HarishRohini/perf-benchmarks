@@ -195,7 +195,7 @@ public final class DirectBench {
         long entry = KEY_BYTES + valueBytes;
         return kind.equals("standard")
                 ? new StandardStore(n * entry)
-                : new TunedStore(n * entry, Math.toIntExact(n * TunedStore.slotsFor(entry)), n);
+                : new TunedStore(n * entry, n, n, TunedStore.slotBytesFor(entry));
     }
 
     /** DirectBench <time|memory> <standard|tuned> <entries> <value bytes> [warm-up seconds] [seconds] */

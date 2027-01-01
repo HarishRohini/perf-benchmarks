@@ -39,7 +39,7 @@ Each language gets an ordinary version and a tuned one, because tuned C++ agains
 | | C++ | Java |
 |---|---|---|
 | **Standard** | `std::unordered_map` plus a linked list | `LinkedHashMap` |
-| **Tuned** | One block of memory cut into 64-byte slots | The same layout in one large byte array |
+| **Tuned** | One block of memory cut into equal slots, sized at startup to fit a typical entry | The same layout in one large byte array |
 
 All four follow one rule: when the data goes over its budget, remove the least recently used entries until it fits. The budget counts keys plus values, so all four must keep and remove exactly the same entries when given the same requests. The tests check this.
 
@@ -141,7 +141,7 @@ One setting changes at a time, rather than testing every combination. Each run i
 These are predictions to test, not results. The direct benchmark has already changed the picture in two ways:
 
 - For 16-byte values, the ordinary C++ store takes more memory per entry than the ordinary Java one (222 bytes against 138). That leaves out the JVM's own memory, so the first prediction below is now in doubt until the 64 MB runs.
-- The tuned layout is slower than the ordinary stores at 10 KB in both languages, because its 64-byte slots split each value into about 170 pieces.
+- The tuned stores first used fixed 64-byte slots, which split a 10 KB value into about 170 pieces and made them about three times slower than the ordinary stores. The slot size is now set at startup to fit a typical entry. This suits traffic where most values are a similar size; widely mixed sizes would waste space or split values.
 
 The original predictions:
 

@@ -1,14 +1,16 @@
 // The tuned C++ version: everything lives in one block of memory allocated at startup.
 // java/kv/TunedStore.java uses the same layout and algorithms. Keep the two in step.
 //
-//   block:       [ index: one 4-byte slot number per cell ][ slots, 64 bytes each ]
+//   block:       [ index: one 4-byte slot number per cell ][ slots, all the same size ]
 //
-//   first slot:  next slot | newer entry | older entry | hash | value length | key length | 42 bytes
+//   first slot:  next slot | newer entry | older entry | hash | value length | key length | payload
 //                0           4             8             12     16             20           22
-//   later slots: next slot | 60 bytes
+//   later slots: next slot | payload
 //                0           4
 //
 // The key and then the value fill the payload bytes, running on into later slots if needed.
+// The slot size is set at startup. It works best when a typical entry just fits in one slot: smaller slots
+// split entries into pieces, and larger ones waste space. slot_bytes_for() picks that size.
 // Slot numbers start at 1, so 0 means "none". The index uses open addressing with linear probing.
 #pragma once
 
@@ -28,19 +30,19 @@ namespace kv {
 class TunedStore {
 public:
     static constexpr std::size_t kMaxKeyBytes = 250;
-    static constexpr std::size_t kSlotBytes = 64;
-    static constexpr std::size_t kFirstPayload = 42;
-    static constexpr std::size_t kNextPayload = 60;
+    static constexpr std::size_t kCacheLine = 64;  // slot sizes are a multiple of this
 
     // budget: the most key and value bytes to hold before evicting.
     // slots and max_entries fix the size of the block. Running out of either also evicts.
-    TunedStore(std::uint64_t budget, std::uint32_t slots, std::uint32_t max_entries)
-        : budget_(budget), slots_(slots), max_entries_(max_entries),
+    TunedStore(std::uint64_t budget, std::uint32_t slots, std::uint32_t max_entries, std::uint32_t slot_bytes)
+        : budget_(budget), slots_(slots), max_entries_(max_entries), slot_bytes_(slot_bytes),
           cells_(std::uint64_t{max_entries} + max_entries / 3 + 1) {
         if (slots == 0 || max_entries == 0 || slots == std::numeric_limits<std::uint32_t>::max())
             throw std::invalid_argument("slots and max_entries must be positive");
-        slots_start_ = (cells_ * 4 + kSlotBytes - 1) / kSlotBytes * kSlotBytes;
-        block_.reset(static_cast<char*>(::operator new(memory_bytes(), std::align_val_t{kSlotBytes})));
+        if (slot_bytes == 0 || slot_bytes % kCacheLine != 0)
+            throw std::invalid_argument("slot_bytes must be a multiple of 64");
+        slots_start_ = (cells_ * 4 + kCacheLine - 1) / kCacheLine * kCacheLine;
+        block_.reset(static_cast<char*>(::operator new(memory_bytes(), std::align_val_t{kCacheLine})));
         std::memset(block_.get(), 0, slots_start_);
     }
 
@@ -48,14 +50,14 @@ public:
     bool set(std::string_view key, std::string_view value) {
         const std::uint64_t size = key.size() + value.size();
         if (key.empty() || key.size() > kMaxKeyBytes || size > budget_) return false;
-        const std::uint64_t needed = slots_for(size);
+        const std::uint64_t needed = slots_for(size, slot_bytes_);
         if (needed > slots_) return false;
 
         const std::uint32_t hash = hash_of(key);
         std::uint32_t ref = find(key, hash);
         if (ref != 0) {
             const std::uint64_t old_size = size_of(ref);
-            if (slots_for(old_size) == needed) {  // overwrite in place
+            if (slots_for(old_size, slot_bytes_) == needed) {  // overwrite in place
                 write(ref, key, value);
                 data_bytes_ += size - old_size;
                 move_to_front(ref);
@@ -88,7 +90,7 @@ public:
 
         std::size_t left = get32(ref, kValueLength);
         sink.begin(left);
-        std::size_t skip = key.size(), start = kFirstStart, room = kFirstPayload;
+        std::size_t skip = key.size(), start = kFirstStart, room = slot_bytes_ - kFirstStart;
         while (left > 0) {
             if (skip < room) {
                 const std::size_t n = std::min(room - skip, left);
@@ -100,7 +102,7 @@ public:
             }
             ref = get32(ref, kNext);
             start = kNextStart;
-            room = kNextPayload;
+            room = slot_bytes_ - kNextStart;
         }
         return true;
     }
@@ -115,10 +117,16 @@ public:
     std::uint64_t entries() const { return entries_; }
     std::uint64_t data_bytes() const { return data_bytes_; }
     std::uint64_t evictions() const { return evictions_; }
-    std::uint64_t memory_bytes() const { return slots_start_ + std::uint64_t{slots_} * kSlotBytes; }
+    std::uint64_t memory_bytes() const { return slots_start_ + std::uint64_t{slots_} * slot_bytes_; }
 
-    static constexpr std::uint64_t slots_for(std::uint64_t size) {
-        return size <= kFirstPayload ? 1 : 1 + (size - kFirstPayload + kNextPayload - 1) / kNextPayload;
+    // The smallest slot that holds an entry of this size (key plus value) whole.
+    static constexpr std::uint64_t slot_bytes_for(std::uint64_t size) {
+        return (kFirstStart + size + kCacheLine - 1) / kCacheLine * kCacheLine;
+    }
+
+    static constexpr std::uint64_t slots_for(std::uint64_t size, std::uint64_t slot_bytes) {
+        const std::uint64_t first = slot_bytes - kFirstStart, next = slot_bytes - kNextStart;
+        return size <= first ? 1 : 1 + (size - first + next - 1) / next;
     }
 
     // For tests: calls visit(key) from least to most recently used, and throws if the
@@ -147,10 +155,10 @@ private:
                                  kKeyLength = 20, kFirstStart = 22, kNextStart = 4;
 
     struct Free {
-        void operator()(char* p) const { ::operator delete(p, std::align_val_t{kSlotBytes}); }
+        void operator()(char* p) const { ::operator delete(p, std::align_val_t{kCacheLine}); }
     };
 
-    char* slot(std::uint32_t ref) const { return block_.get() + slots_start_ + std::uint64_t{ref - 1} * kSlotBytes; }
+    char* slot(std::uint32_t ref) const { return block_.get() + slots_start_ + std::uint64_t{ref - 1} * slot_bytes_; }
 
     std::uint32_t get32(std::uint32_t ref, std::size_t field) const {
         std::uint32_t v;
@@ -200,7 +208,7 @@ private:
 
     bool key_matches(std::uint32_t ref, std::string_view key) const {
         if (key_length(ref) != key.size()) return false;
-        std::size_t start = kFirstStart, room = kFirstPayload;
+        std::size_t start = kFirstStart, room = slot_bytes_ - kFirstStart;
         for (;;) {
             const std::size_t n = std::min(room, key.size());
             if (std::memcmp(slot(ref) + start, key.data(), n) != 0) return false;
@@ -208,20 +216,20 @@ private:
             if (key.empty()) return true;
             ref = get32(ref, kNext);
             start = kNextStart;
-            room = kNextPayload;
+            room = slot_bytes_ - kNextStart;
         }
     }
 
     std::string key_of(std::uint32_t ref) const {
         std::string key;
-        std::size_t left = key_length(ref), start = kFirstStart, room = kFirstPayload;
+        std::size_t left = key_length(ref), start = kFirstStart, room = slot_bytes_ - kFirstStart;
         while (left > 0) {
             const std::size_t n = std::min(room, left);
             key.append(slot(ref) + start, n);
             left -= n;
             ref = get32(ref, kNext);
             start = kNextStart;
-            room = kNextPayload;
+            room = slot_bytes_ - kNextStart;
         }
         return key;
     }
@@ -233,11 +241,11 @@ private:
         std::size_t at = kFirstStart;
         for (std::string_view part : {key, value}) {
             while (!part.empty()) {
-                if (at == kSlotBytes) {
+                if (at == slot_bytes_) {
                     ref = get32(ref, kNext);
                     at = kNextStart;
                 }
-                const std::size_t n = std::min(kSlotBytes - at, part.size());
+                const std::size_t n = std::min(slot_bytes_ - at, part.size());
                 std::memcpy(slot(ref) + at, part.data(), n);
                 part.remove_prefix(n);
                 at += n;
@@ -317,6 +325,7 @@ private:
 
     std::uint64_t budget_;
     std::uint32_t slots_, max_entries_;
+    std::size_t slot_bytes_;
     std::uint64_t cells_, slots_start_ = 0;
     std::unique_ptr<char, Free> block_;
     std::uint64_t data_bytes_ = 0, entries_ = 0, evictions_ = 0, used_slots_ = 0;

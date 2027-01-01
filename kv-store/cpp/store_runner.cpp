@@ -63,7 +63,7 @@ void run(Store& store) {
 }  // namespace
 
 // store_runner standard <budget>
-// store_runner tuned <budget> <slots> <max entries>
+// store_runner tuned <budget> <slots> <max entries> <slot bytes>
 int main(int argc, char** argv) {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -71,11 +71,12 @@ int main(int argc, char** argv) {
     if (kind == "standard") {
         kv::StandardStore store(std::stoull(argv[2]));
         run(store);
-    } else if (kind == "tuned" && argc == 5) {
-        kv::TunedStore store(std::stoull(argv[2]), std::stoul(argv[3]), std::stoul(argv[4]));
+    } else if (kind == "tuned" && argc == 6) {
+        kv::TunedStore store(std::stoull(argv[2]), std::stoul(argv[3]), std::stoul(argv[4]),
+                             std::stoul(argv[5]));
         run(store);
     } else {
-        std::cerr << "usage: store_runner standard <budget> | tuned <budget> <slots> <max entries>\n";
+        std::cerr << "usage: store_runner standard <budget> | tuned <budget> <slots> <max entries> <slot bytes>\n";
         return 2;
     }
 }

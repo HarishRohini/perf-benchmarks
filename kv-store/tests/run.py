@@ -20,30 +20,30 @@ JVM = [JAVA, "-cp", os.path.join(ROOT, "build", "java"), "kv.StoreRunner"]
 RUNNERS = [("C++ standard", CPP, "standard"), ("C++ tuned", CPP, "tuned"),
            ("C++ standard, memory checks", CHECKED, "standard"), ("C++ tuned, memory checks", CHECKED, "tuned"),
            ("Java standard", JVM, "standard"), ("Java tuned", JVM, "tuned")]
-PLENTY = (200_000, 50_000)  # slots and entries: enough that only the budget ever evicts
+PLENTY = (200_000, 50_000, 64)  # slots, entries and slot size: enough that only the budget ever evicts
 
 
-def slots_for(size):
-    return 1 + max(0, -(-(size - 42) // 60))
+def slots_for(size, slot_bytes):
+    return 1 + max(0, -(-(size - (slot_bytes - 22)) // (slot_bytes - 4)))
 
 
 class Model:
     """The right answers. Slow and simple on purpose."""
 
-    def __init__(self, budget, slots=None, max_entries=None):
-        self.budget, self.slots, self.max_entries = budget, slots, max_entries
+    def __init__(self, budget, slots=None, max_entries=None, slot_bytes=64):
+        self.budget, self.slots, self.max_entries, self.slot_bytes = budget, slots, max_entries, slot_bytes
         self.entries, self.evictions = OrderedDict(), 0
 
     def fits(self):
         sizes = [len(k) + len(v) for k, v in self.entries.items()]
         return (sum(sizes) <= self.budget
-                and (self.slots is None or sum(map(slots_for, sizes)) <= self.slots)
+                and (self.slots is None or sum(slots_for(s, self.slot_bytes) for s in sizes) <= self.slots)
                 and (self.max_entries is None or len(sizes) <= self.max_entries))
 
     def run(self, command, key=b"", value=b""):
         if command == "SET":
             size = len(key) + len(value)
-            if not 1 <= len(key) <= 250 or size > self.budget or (self.slots and slots_for(size) > self.slots):
+            if not 1 <= len(key) <= 250 or size > self.budget or (self.slots and slots_for(size, self.slot_bytes) > self.slots):
                 return "REJECTED"
             self.entries[key] = value
             self.entries.move_to_end(key)
@@ -116,6 +116,7 @@ def check(name, runner, budget, limits, commands, expected):
 
 
 def main():
+    wide_edges = [0, 89, 90, 91, 213, 214, 215, 1024]  # the same for 128-byte slots, with 16-byte keys
     edges = [0, 1, 25, 26, 27, 41, 42, 43, 85, 86, 87, 101, 102, 103, 161, 162, 163]  # around slot boundaries
     jobs = []
     for path in sorted(glob.glob(os.path.join(ROOT, "tests", "cases", "*.txt"))):
@@ -130,9 +131,11 @@ def main():
         ("slot boundaries", 20_000, None, (20_000, [1, 16, 41, 42, 43, 102, 249, 250, 251], edges, 400)),
         ("mixed sizes", 200_000, None, (6_000, [16], [0, 16, 1024, 10_240], 300)),
         ("no eviction", 10**9, None, (10_000, [8, 9, 15, 17], edges, 2_000)),
-        ("out of slots", 10**9, (150, 1_000), (20_000, [16, 60], edges + [9_500], 300)),
-        ("out of entries", 10**9, (5_000, 97), (20_000, [5, 16], [16, 200], 300)),
-        ("one slot", 100, (1, 1), (2_000, [1, 42], [0, 16, 41], 5)),
+        ("out of slots", 10**9, (150, 1_000, 64), (20_000, [16, 60], edges + [9_500], 300)),
+        ("out of entries", 10**9, (5_000, 97, 64), (20_000, [5, 16], [16, 200], 300)),
+        ("128-byte slots", 10**9, (200, 1_000, 128), (20_000, [16, 105, 106, 107], wide_edges, 300)),
+        ("1 KB slots", 50_000, (20_000, 1_000, 1088), (10_000, [16], [0, 1024, 1049, 1050, 1051, 2133, 2134, 2135], 200)),
+        ("one slot", 100, (1, 1, 64), (2_000, [1, 42], [0, 16, 41], 5)),
     ]
     for seed, (name, budget, limits, shape) in enumerate(traces):
         commands = random_trace(seed, *shape)
