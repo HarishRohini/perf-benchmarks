@@ -2,7 +2,7 @@
 
 The same in-memory key-value store, written in C++20 and Java 25, and compared on speed, CPU and memory while limited to 64 MB.
 
-**Status:** steps 1 to 3 of 5 are done. The stores and both TCP servers pass their shared tests, and the [direct benchmark results](results/direct.md) are in. Nothing has been timed over TCP or under the 64 MB limit yet.
+**Status:** steps 1 to 4 of 5 are done. The stores, both TCP servers and the load client pass their tests, and the [direct benchmark results](results/direct.md) are in. The timed runs over TCP and under the 64 MB limit are next.
 
 ## What gets built
 
@@ -186,7 +186,7 @@ Each step is pushed to `main` once its tests pass.
 1. **Done:** the four stores, checked by one shared set of tests. Run them with `scripts/test.sh`, which needs only Docker
 2. **Done:** the direct benchmark, with no network. Run it with `scripts/bench.sh`
 3. **Done:** the two TCP servers, checked by one shared set of protocol tests, which `scripts/test.sh` also runs
-4. The load client, including the CPU and memory readings
+4. **Done:** the load client, which checks every reply it times, with tests of its own
 5. The full runs, charts and a README with the results
 
 ## Left out of this round

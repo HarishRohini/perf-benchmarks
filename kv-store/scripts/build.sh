@@ -14,6 +14,8 @@ compile() {
 compile -O2 cpp/store_runner.cpp -o build/store_runner
 compile -O2 cpp/direct_bench.cpp -o build/direct_bench
 compile -O2 cpp/server.cpp -o build/server
+compile -O2 cpp/server.cpp cpp/count_allocations.cpp -o build/server_counting
+compile -O2 -pthread load-client/load_client.cpp -o build/load_client
 # The same programs with memory and undefined-behaviour checks, for the tests only.
 CHECKS="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all"
 compile $CHECKS cpp/store_runner.cpp -o build/store_runner_checked
