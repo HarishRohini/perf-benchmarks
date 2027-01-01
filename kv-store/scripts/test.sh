@@ -3,5 +3,5 @@
 # Any arguments are passed to "docker build".
 set -eu
 cd "$(dirname "$0")/.."
-docker build "$@" -f tests/Dockerfile -t kv-store-tests .
-docker run --rm kv-store-tests
+docker build "$@" -t kv-store .
+docker run --rm kv-store
