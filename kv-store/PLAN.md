@@ -2,7 +2,7 @@
 
 The same in-memory key-value store, written in C++20 and Java 25, and compared on speed, CPU and memory while limited to 64 MB.
 
-**Status:** step 1 of 5 is done. The four stores are written and pass their shared tests. Nothing has been benchmarked yet.
+**Status:** steps 1 and 2 of 5 are done. The four stores pass their shared tests, and the [direct benchmark results](results/direct.md) are in. Nothing has been tested over TCP or under the 64 MB limit yet.
 
 ## What gets built
 
@@ -138,7 +138,12 @@ One setting changes at a time, rather than testing every combination. Each run i
 
 ## What to expect
 
-These are predictions to test, not results.
+These are predictions to test, not results. The direct benchmark has already changed the picture in two ways:
+
+- For 16-byte values, the ordinary C++ store takes more memory per entry than the ordinary Java one (222 bytes against 138). That leaves out the JVM's own memory, so the first prediction below is now in doubt until the 64 MB runs.
+- The tuned layout is slower than the ordinary stores at 10 KB in both languages, because its 64-byte slots split each value into about 170 pieces.
+
+The original predictions:
 
 - C++ holds several times more small entries than ordinary Java. Tuned Java closes part of that gap.
 - With 10 KB values the extra bytes per entry stop mattering, but Java's own memory still takes around half of the 64 MB.
@@ -174,7 +179,7 @@ Running it will need only Docker, so it should work on a Mac as well as Linux. T
 Each step is pushed to `main` once its tests pass.
 
 1. **Done:** the four stores, checked by one shared set of tests. Run them with `scripts/test.sh`, which needs only Docker
-2. The direct benchmark, with no network
+2. **Done:** the direct benchmark, with no network. Run it with `scripts/bench.sh`
 3. The two TCP servers, checked by one shared set of protocol tests
 4. The load client, including the CPU and memory readings
 5. The full runs, charts and a README with the results

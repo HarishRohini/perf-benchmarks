@@ -1,0 +1,403 @@
+settings,store,entries,value_bytes,measure,median,lowest,highest,repeats
+C++,standard,1000,16,all_ns,58.44,56.37,70.61,5
+C++,standard,1000,16,cpu_ns,58.33,56.31,70.59,5
+C++,standard,1000,16,del_ns,78.94,76.26,94.59,5
+C++,standard,1000,16,get_found_ns,23.63,22.2,29.82,5
+C++,standard,1000,16,get_missing_ns,15.43,14.9,17.3,5
+C++,standard,1000,16,set_evict_ns,116.36,112.13,140.99,5
+C++,standard,1000,16,set_new_ns,88.59,86.4,108.1,5
+C++,standard,1000,16,set_replace_ns,27.57,26.21,32.73,5
+C++,standard,10000,16,all_ns,92.73,87.33,149.6,5
+C++,standard,10000,16,cpu_ns,92.47,87.3,148.31,5
+C++,standard,10000,16,del_ns,136.81,128.33,227.53,5
+C++,standard,10000,16,get_found_ns,44.91,42.0,84.66,5
+C++,standard,10000,16,get_missing_ns,29.51,27.75,39.13,5
+C++,standard,10000,16,set_evict_ns,178.07,168.49,285.67,5
+C++,standard,10000,16,set_new_ns,118.71,111.48,176.72,5
+C++,standard,10000,16,set_replace_ns,48.36,45.88,83.88,5
+C++,standard,10000,1024,all_ns,215.37,160.47,290.08,5
+C++,standard,10000,1024,cpu_ns,214.94,160.39,289.94,5
+C++,standard,10000,1024,del_ns,259.46,192.18,330.44,5
+C++,standard,10000,1024,get_found_ns,156.99,121.35,190.48,5
+C++,standard,10000,1024,get_missing_ns,42.74,34.54,52.24,5
+C++,standard,10000,1024,set_evict_ns,362.17,258.27,543.98,5
+C++,standard,10000,1024,set_new_ns,260.44,190.68,399.1,5
+C++,standard,10000,1024,set_replace_ns,189.93,165.75,224.18,5
+C++,standard,10000,10240,all_ns,1124.08,856.45,1515.76,5
+C++,standard,10000,10240,cpu_ns,1120.87,855.66,1515.25,5
+C++,standard,10000,10240,del_ns,472.53,288.28,669.66,5
+C++,standard,10000,10240,get_found_ns,1230.88,970.3,1560.95,5
+C++,standard,10000,10240,get_missing_ns,58.5,45.55,84.36,5
+C++,standard,10000,10240,set_evict_ns,1917.65,1392.87,2608.68,5
+C++,standard,10000,10240,set_new_ns,1659.15,1285.37,2183.77,5
+C++,standard,10000,10240,set_replace_ns,1405.68,1149.02,1986.97,5
+C++,standard,100000,16,all_ns,215.51,187.11,380.68,5
+C++,standard,100000,16,cpu_ns,215.26,186.89,379.34,5
+C++,standard,100000,16,del_ns,374.34,304.48,649.57,5
+C++,standard,100000,16,get_found_ns,118.76,92.01,198.92,5
+C++,standard,100000,16,get_missing_ns,42.49,39.42,69.02,5
+C++,standard,100000,16,set_evict_ns,383.33,333.39,696.52,5
+C++,standard,100000,16,set_new_ns,260.73,245.76,471.53,5
+C++,standard,100000,16,set_replace_ns,115.49,107.6,198.47,5
+C++,standard,1000000,16,all_ns,838.37,681.4,942.59,5
+C++,standard,1000000,16,cpu_ns,836.97,680.54,937.48,5
+C++,standard,1000000,16,del_ns,1289.07,1091.14,1432.71,5
+C++,standard,1000000,16,get_found_ns,516.42,412.4,562.06,5
+C++,standard,1000000,16,get_missing_ns,210.34,167.42,227.06,5
+C++,standard,1000000,16,set_evict_ns,1543.0,1151.28,1825.14,5
+C++,standard,1000000,16,set_new_ns,1010.5,840.41,1123.39,5
+C++,standard,1000000,16,set_replace_ns,519.34,425.73,541.85,5
+C++,tuned,1000,16,all_ns,48.33,42.64,58.3,5
+C++,tuned,1000,16,cpu_ns,47.8,42.57,58.28,5
+C++,tuned,1000,16,del_ns,62.81,56.17,75.29,5
+C++,tuned,1000,16,get_found_ns,24.72,20.95,30.34,5
+C++,tuned,1000,16,get_missing_ns,21.19,19.78,23.94,5
+C++,tuned,1000,16,set_evict_ns,106.41,94.53,127.4,5
+C++,tuned,1000,16,set_new_ns,41.98,36.63,49.78,5
+C++,tuned,1000,16,set_replace_ns,32.78,27.68,42.92,5
+C++,tuned,10000,16,all_ns,54.33,53.26,78.86,5
+C++,tuned,10000,16,cpu_ns,54.23,53.26,78.85,5
+C++,tuned,10000,16,del_ns,77.01,75.05,108.6,5
+C++,tuned,10000,16,get_found_ns,26.64,25.92,40.16,5
+C++,tuned,10000,16,get_missing_ns,24.71,24.24,32.78,5
+C++,tuned,10000,16,set_evict_ns,121.57,119.84,176.2,5
+C++,tuned,10000,16,set_new_ns,41.22,39.85,60.72,5
+C++,tuned,10000,16,set_replace_ns,34.84,34.18,54.67,5
+C++,tuned,10000,1024,all_ns,332.43,272.58,431.0,5
+C++,tuned,10000,1024,cpu_ns,331.9,272.49,429.24,5
+C++,tuned,10000,1024,del_ns,372.57,292.31,489.95,5
+C++,tuned,10000,1024,get_found_ns,385.12,315.54,493.82,5
+C++,tuned,10000,1024,get_missing_ns,33.68,30.43,39.71,5
+C++,tuned,10000,1024,set_evict_ns,542.54,470.34,684.94,5
+C++,tuned,10000,1024,set_new_ns,301.8,231.5,389.95,5
+C++,tuned,10000,1024,set_replace_ns,356.77,295.33,487.55,5
+C++,tuned,10000,10240,all_ns,3349.59,3215.94,3733.65,5
+C++,tuned,10000,10240,cpu_ns,3345.87,3213.71,3721.56,5
+C++,tuned,10000,10240,del_ns,4197.9,4121.88,4992.7,5
+C++,tuned,10000,10240,get_found_ns,2428.98,2294.96,3258.63,5
+C++,tuned,10000,10240,get_missing_ns,44.2,41.69,59.79,5
+C++,tuned,10000,10240,set_evict_ns,5218.08,4985.88,5601.01,5
+C++,tuned,10000,10240,set_new_ns,4121.26,3964.18,4512.31,5
+C++,tuned,10000,10240,set_replace_ns,3944.05,3792.19,4126.41,5
+C++,tuned,100000,16,all_ns,98.13,86.46,131.08,5
+C++,tuned,100000,16,cpu_ns,97.56,86.39,130.12,5
+C++,tuned,100000,16,del_ns,149.24,126.26,184.91,5
+C++,tuned,100000,16,get_found_ns,55.61,53.32,81.52,5
+C++,tuned,100000,16,get_missing_ns,46.6,42.7,57.49,5
+C++,tuned,100000,16,set_evict_ns,192.25,168.15,246.13,5
+C++,tuned,100000,16,set_new_ns,76.09,58.33,100.04,5
+C++,tuned,100000,16,set_replace_ns,76.38,69.98,116.39,5
+C++,tuned,1000000,16,all_ns,341.82,256.85,389.58,5
+C++,tuned,1000000,16,cpu_ns,340.94,256.71,388.45,5
+C++,tuned,1000000,16,del_ns,484.57,350.64,528.91,5
+C++,tuned,1000000,16,get_found_ns,189.55,139.86,224.61,5
+C++,tuned,1000000,16,get_missing_ns,140.84,106.6,157.67,5
+C++,tuned,1000000,16,set_evict_ns,620.82,461.38,675.02,5
+C++,tuned,1000000,16,set_new_ns,333.16,229.98,345.46,5
+C++,tuned,1000000,16,set_replace_ns,292.55,252.64,405.82,5
+"Java, default settings",standard,1000,16,all_ns,56.64,55.39,70.68,5
+"Java, default settings",standard,1000,16,cpu_ns,58.02,56.48,72.77,5
+"Java, default settings",standard,1000,16,del_ns,49.07,48.34,64.35,5
+"Java, default settings",standard,1000,16,get_found_ns,61.57,60.41,74.52,5
+"Java, default settings",standard,1000,16,get_missing_ns,40.06,38.56,44.03,5
+"Java, default settings",standard,1000,16,set_evict_ns,72.9,72.08,93.54,5
+"Java, default settings",standard,1000,16,set_new_ns,55.31,52.98,70.61,5
+"Java, default settings",standard,1000,16,set_replace_ns,60.39,58.83,75.8,5
+"Java, default settings",standard,10000,16,all_ns,103.59,84.85,111.44,5
+"Java, default settings",standard,10000,16,cpu_ns,108.7,89.68,117.78,5
+"Java, default settings",standard,10000,16,del_ns,113.84,99.08,122.16,5
+"Java, default settings",standard,10000,16,get_found_ns,129.0,104.66,141.66,5
+"Java, default settings",standard,10000,16,get_missing_ns,42.54,35.44,49.92,5
+"Java, default settings",standard,10000,16,set_evict_ns,121.16,102.52,137.74,5
+"Java, default settings",standard,10000,16,set_new_ns,80.2,73.88,98.53,5
+"Java, default settings",standard,10000,16,set_replace_ns,119.43,93.12,134.88,5
+"Java, default settings",standard,10000,1024,all_ns,293.59,265.99,300.3,5
+"Java, default settings",standard,10000,1024,cpu_ns,318.71,277.78,327.49,5
+"Java, default settings",standard,10000,1024,del_ns,291.17,268.14,300.16,5
+"Java, default settings",standard,10000,1024,get_found_ns,368.46,335.71,413.62,5
+"Java, default settings",standard,10000,1024,get_missing_ns,46.31,43.68,48.58,5
+"Java, default settings",standard,10000,1024,set_evict_ns,375.35,335.88,377.26,5
+"Java, default settings",standard,10000,1024,set_new_ns,306.99,252.53,323.52,5
+"Java, default settings",standard,10000,1024,set_replace_ns,327.78,323.94,452.89,5
+"Java, default settings",standard,10000,10240,all_ns,1195.45,1159.61,1327.08,5
+"Java, default settings",standard,10000,10240,cpu_ns,1369.05,1255.56,1500.0,5
+"Java, default settings",standard,10000,10240,del_ns,421.59,417.96,462.23,5
+"Java, default settings",standard,10000,10240,get_found_ns,1206.34,1191.59,1306.25,5
+"Java, default settings",standard,10000,10240,get_missing_ns,60.71,59.88,63.96,5
+"Java, default settings",standard,10000,10240,set_evict_ns,1799.64,1752.98,2858.26,5
+"Java, default settings",standard,10000,10240,set_new_ns,1651.96,1587.18,1971.97,5
+"Java, default settings",standard,10000,10240,set_replace_ns,1801.03,1677.63,1905.25,5
+"Java, default settings",standard,100000,16,all_ns,242.02,197.46,263.17,5
+"Java, default settings",standard,100000,16,cpu_ns,252.38,211.11,271.43,5
+"Java, default settings",standard,100000,16,del_ns,318.6,268.67,388.96,5
+"Java, default settings",standard,100000,16,get_found_ns,346.45,295.19,380.83,5
+"Java, default settings",standard,100000,16,get_missing_ns,83.9,67.32,97.63,5
+"Java, default settings",standard,100000,16,set_evict_ns,215.59,165.03,240.64,5
+"Java, default settings",standard,100000,16,set_new_ns,136.67,103.3,146.46,5
+"Java, default settings",standard,100000,16,set_replace_ns,333.89,231.18,381.98,5
+"Java, default settings",standard,1000000,16,all_ns,507.66,467.37,568.27,5
+"Java, default settings",standard,1000000,16,cpu_ns,651.67,594.44,747.22,5
+"Java, default settings",standard,1000000,16,del_ns,559.57,496.68,565.56,5
+"Java, default settings",standard,1000000,16,get_found_ns,620.69,571.1,721.92,5
+"Java, default settings",standard,1000000,16,get_missing_ns,278.12,216.08,317.49,5
+"Java, default settings",standard,1000000,16,set_evict_ns,504.99,469.69,606.45,5
+"Java, default settings",standard,1000000,16,set_new_ns,366.47,300.91,480.1,5
+"Java, default settings",standard,1000000,16,set_replace_ns,700.56,593.65,819.68,5
+"Java, default settings",tuned,1000,16,all_ns,45.36,41.79,60.38,5
+"Java, default settings",tuned,1000,16,cpu_ns,45.35,41.78,60.36,5
+"Java, default settings",tuned,1000,16,del_ns,47.5,37.94,62.27,5
+"Java, default settings",tuned,1000,16,get_found_ns,30.27,27.38,41.35,5
+"Java, default settings",tuned,1000,16,get_missing_ns,24.77,23.17,30.9,5
+"Java, default settings",tuned,1000,16,set_evict_ns,98.18,81.67,123.65,5
+"Java, default settings",tuned,1000,16,set_new_ns,39.64,36.94,52.42,5
+"Java, default settings",tuned,1000,16,set_replace_ns,36.3,33.3,50.53,5
+"Java, default settings",tuned,10000,16,all_ns,64.06,59.34,72.46,5
+"Java, default settings",tuned,10000,16,cpu_ns,63.86,59.31,72.15,5
+"Java, default settings",tuned,10000,16,del_ns,84.19,79.06,93.08,5
+"Java, default settings",tuned,10000,16,get_found_ns,39.03,35.34,44.52,5
+"Java, default settings",tuned,10000,16,get_missing_ns,32.57,29.2,34.02,5
+"Java, default settings",tuned,10000,16,set_evict_ns,138.78,124.91,151.62,5
+"Java, default settings",tuned,10000,16,set_new_ns,48.59,45.45,58.21,5
+"Java, default settings",tuned,10000,16,set_replace_ns,45.69,40.77,52.85,5
+"Java, default settings",tuned,10000,1024,all_ns,337.14,313.27,431.19,5
+"Java, default settings",tuned,10000,1024,cpu_ns,333.33,314.81,431.62,5
+"Java, default settings",tuned,10000,1024,del_ns,366.33,346.81,474.85,5
+"Java, default settings",tuned,10000,1024,get_found_ns,373.11,352.04,478.72,5
+"Java, default settings",tuned,10000,1024,get_missing_ns,38.92,34.82,49.14,5
+"Java, default settings",tuned,10000,1024,set_evict_ns,554.36,501.28,728.56,5
+"Java, default settings",tuned,10000,1024,set_new_ns,357.63,261.79,442.31,5
+"Java, default settings",tuned,10000,1024,set_replace_ns,383.51,343.36,450.59,5
+"Java, default settings",tuned,10000,10240,all_ns,4212.41,3216.72,4233.52,5
+"Java, default settings",tuned,10000,10240,cpu_ns,4250.0,3305.56,4250.0,5
+"Java, default settings",tuned,10000,10240,del_ns,5017.54,4124.31,5118.39,5
+"Java, default settings",tuned,10000,10240,get_found_ns,4552.95,3432.74,4770.25,5
+"Java, default settings",tuned,10000,10240,get_missing_ns,92.28,65.01,103.93,5
+"Java, default settings",tuned,10000,10240,set_evict_ns,6311.14,4764.8,6597.56,5
+"Java, default settings",tuned,10000,10240,set_new_ns,4627.47,3783.74,4912.31,5
+"Java, default settings",tuned,10000,10240,set_replace_ns,4060.05,3122.52,4423.36,5
+"Java, default settings",tuned,100000,16,all_ns,121.38,110.11,195.49,5
+"Java, default settings",tuned,100000,16,cpu_ns,121.43,109.38,196.3,5
+"Java, default settings",tuned,100000,16,del_ns,154.15,142.01,251.11,5
+"Java, default settings",tuned,100000,16,get_found_ns,96.81,86.77,172.43,5
+"Java, default settings",tuned,100000,16,get_missing_ns,63.91,57.66,111.84,5
+"Java, default settings",tuned,100000,16,set_evict_ns,211.57,189.21,319.01,5
+"Java, default settings",tuned,100000,16,set_new_ns,93.85,85.08,156.85,5
+"Java, default settings",tuned,100000,16,set_replace_ns,107.6,98.34,161.22,5
+"Java, default settings",tuned,1000000,16,all_ns,432.75,365.86,485.13,5
+"Java, default settings",tuned,1000000,16,cpu_ns,431.11,363.89,484.44,5
+"Java, default settings",tuned,1000000,16,del_ns,530.86,456.76,619.75,5
+"Java, default settings",tuned,1000000,16,get_found_ns,379.09,279.38,481.85,5
+"Java, default settings",tuned,1000000,16,get_missing_ns,235.35,183.68,293.99,5
+"Java, default settings",tuned,1000000,16,set_evict_ns,653.8,594.62,732.51,5
+"Java, default settings",tuned,1000000,16,set_new_ns,357.58,310.36,420.05,5
+"Java, default settings",tuned,1000000,16,set_replace_ns,408.53,368.77,446.03,5
+"Java, parallel collector",standard,1000,16,all_ns,48.51,45.91,56.92,5
+"Java, parallel collector",standard,1000,16,cpu_ns,49.48,46.36,58.61,5
+"Java, parallel collector",standard,1000,16,del_ns,44.9,42.68,51.37,5
+"Java, parallel collector",standard,1000,16,get_found_ns,53.57,50.76,62.24,5
+"Java, parallel collector",standard,1000,16,get_missing_ns,37.83,35.47,43.62,5
+"Java, parallel collector",standard,1000,16,set_evict_ns,56.54,53.17,67.23,5
+"Java, parallel collector",standard,1000,16,set_new_ns,45.92,42.97,55.11,5
+"Java, parallel collector",standard,1000,16,set_replace_ns,52.31,49.52,60.65,5
+"Java, parallel collector",standard,10000,16,all_ns,93.68,72.28,118.08,5
+"Java, parallel collector",standard,10000,16,cpu_ns,95.51,73.59,118.54,5
+"Java, parallel collector",standard,10000,16,del_ns,105.81,83.68,148.11,5
+"Java, parallel collector",standard,10000,16,get_found_ns,118.37,92.41,151.36,5
+"Java, parallel collector",standard,10000,16,get_missing_ns,41.43,34.9,45.77,5
+"Java, parallel collector",standard,10000,16,set_evict_ns,113.53,81.18,145.23,5
+"Java, parallel collector",standard,10000,16,set_new_ns,72.65,57.61,81.66,5
+"Java, parallel collector",standard,10000,16,set_replace_ns,109.87,81.15,135.64,5
+"Java, parallel collector",standard,10000,1024,all_ns,256.52,234.36,265.3,5
+"Java, parallel collector",standard,10000,1024,cpu_ns,272.73,243.06,277.78,5
+"Java, parallel collector",standard,10000,1024,del_ns,277.29,254.01,285.46,5
+"Java, parallel collector",standard,10000,1024,get_found_ns,342.08,321.91,355.31,5
+"Java, parallel collector",standard,10000,1024,get_missing_ns,45.47,42.1,47.76,5
+"Java, parallel collector",standard,10000,1024,set_evict_ns,305.72,297.39,329.66,5
+"Java, parallel collector",standard,10000,1024,set_new_ns,255.88,233.6,261.54,5
+"Java, parallel collector",standard,10000,1024,set_replace_ns,279.92,255.58,333.85,5
+"Java, parallel collector",standard,10000,10240,all_ns,1290.76,1261.13,1322.01,5
+"Java, parallel collector",standard,10000,10240,cpu_ns,1474.36,1452.38,1512.82,5
+"Java, parallel collector",standard,10000,10240,del_ns,467.61,445.81,474.11,5
+"Java, parallel collector",standard,10000,10240,get_found_ns,1288.68,1247.98,1381.39,5
+"Java, parallel collector",standard,10000,10240,get_missing_ns,64.77,60.49,73.62,5
+"Java, parallel collector",standard,10000,10240,set_evict_ns,2117.58,1981.8,2232.59,5
+"Java, parallel collector",standard,10000,10240,set_new_ns,1522.47,1413.51,1548.95,5
+"Java, parallel collector",standard,10000,10240,set_replace_ns,2250.85,2149.62,2442.98,5
+"Java, parallel collector",standard,100000,16,all_ns,198.95,162.35,244.03,5
+"Java, parallel collector",standard,100000,16,cpu_ns,207.41,169.7,261.9,5
+"Java, parallel collector",standard,100000,16,del_ns,293.1,269.29,334.85,5
+"Java, parallel collector",standard,100000,16,get_found_ns,309.38,237.04,346.45,5
+"Java, parallel collector",standard,100000,16,get_missing_ns,74.85,55.39,89.22,5
+"Java, parallel collector",standard,100000,16,set_evict_ns,166.1,140.11,259.33,5
+"Java, parallel collector",standard,100000,16,set_new_ns,115.39,95.54,134.27,5
+"Java, parallel collector",standard,100000,16,set_replace_ns,225.22,176.4,318.59,5
+"Java, parallel collector",standard,1000000,16,all_ns,489.84,464.34,541.0,5
+"Java, parallel collector",standard,1000000,16,cpu_ns,522.22,492.78,573.89,5
+"Java, parallel collector",standard,1000000,16,del_ns,565.03,484.99,610.09,5
+"Java, parallel collector",standard,1000000,16,get_found_ns,623.63,577.06,686.35,5
+"Java, parallel collector",standard,1000000,16,get_missing_ns,255.77,232.33,294.71,5
+"Java, parallel collector",standard,1000000,16,set_evict_ns,452.73,444.3,514.18,5
+"Java, parallel collector",standard,1000000,16,set_new_ns,292.6,237.99,322.19,5
+"Java, parallel collector",standard,1000000,16,set_replace_ns,791.68,762.72,821.34,5
+"Java, parallel collector",tuned,1000,16,all_ns,45.22,41.95,52.45,5
+"Java, parallel collector",tuned,1000,16,cpu_ns,45.2,41.95,51.9,5
+"Java, parallel collector",tuned,1000,16,del_ns,58.9,46.69,65.76,5
+"Java, parallel collector",tuned,1000,16,get_found_ns,28.45,26.74,33.87,5
+"Java, parallel collector",tuned,1000,16,get_missing_ns,23.44,22.86,26.84,5
+"Java, parallel collector",tuned,1000,16,set_evict_ns,89.78,88.09,107.73,5
+"Java, parallel collector",tuned,1000,16,set_new_ns,37.46,35.36,44.74,5
+"Java, parallel collector",tuned,1000,16,set_replace_ns,33.19,29.13,40.02,5
+"Java, parallel collector",tuned,10000,16,all_ns,71.15,65.43,92.29,5
+"Java, parallel collector",tuned,10000,16,cpu_ns,70.92,65.36,92.08,5
+"Java, parallel collector",tuned,10000,16,del_ns,91.13,86.31,116.32,5
+"Java, parallel collector",tuned,10000,16,get_found_ns,43.73,39.66,60.89,5
+"Java, parallel collector",tuned,10000,16,get_missing_ns,33.25,32.2,42.42,5
+"Java, parallel collector",tuned,10000,16,set_evict_ns,149.48,137.29,187.26,5
+"Java, parallel collector",tuned,10000,16,set_new_ns,57.73,51.41,74.66,5
+"Java, parallel collector",tuned,10000,16,set_replace_ns,50.61,45.04,71.41,5
+"Java, parallel collector",tuned,10000,1024,all_ns,334.58,327.79,527.21,5
+"Java, parallel collector",tuned,10000,1024,cpu_ns,333.33,326.8,526.04,5
+"Java, parallel collector",tuned,10000,1024,del_ns,369.55,353.86,602.56,5
+"Java, parallel collector",tuned,10000,1024,get_found_ns,387.3,376.34,638.51,5
+"Java, parallel collector",tuned,10000,1024,get_missing_ns,37.31,35.49,53.52,5
+"Java, parallel collector",tuned,10000,1024,set_evict_ns,573.61,557.05,822.14,5
+"Java, parallel collector",tuned,10000,1024,set_new_ns,297.84,270.04,447.82,5
+"Java, parallel collector",tuned,10000,1024,set_replace_ns,356.65,348.46,595.1,5
+"Java, parallel collector",tuned,10000,10240,all_ns,3568.78,3194.04,4005.15,5
+"Java, parallel collector",tuned,10000,10240,cpu_ns,3566.67,3222.22,4000.0,5
+"Java, parallel collector",tuned,10000,10240,del_ns,4264.47,3939.73,4941.97,5
+"Java, parallel collector",tuned,10000,10240,get_found_ns,3844.0,3545.27,4641.84,5
+"Java, parallel collector",tuned,10000,10240,get_missing_ns,65.37,61.14,103.19,5
+"Java, parallel collector",tuned,10000,10240,set_evict_ns,4884.1,4755.93,5673.0,5
+"Java, parallel collector",tuned,10000,10240,set_new_ns,4428.71,3677.92,5301.29,5
+"Java, parallel collector",tuned,10000,10240,set_replace_ns,3216.65,3051.32,3942.25,5
+"Java, parallel collector",tuned,100000,16,all_ns,114.3,110.19,166.7,5
+"Java, parallel collector",tuned,100000,16,cpu_ns,114.44,110.42,166.67,5
+"Java, parallel collector",tuned,100000,16,del_ns,151.7,140.76,192.52,5
+"Java, parallel collector",tuned,100000,16,get_found_ns,90.81,81.69,132.2,5
+"Java, parallel collector",tuned,100000,16,get_missing_ns,60.13,55.06,103.19,5
+"Java, parallel collector",tuned,100000,16,set_evict_ns,204.53,198.18,296.32,5
+"Java, parallel collector",tuned,100000,16,set_new_ns,92.88,83.17,139.2,5
+"Java, parallel collector",tuned,100000,16,set_replace_ns,96.33,87.69,136.48,5
+"Java, parallel collector",tuned,1000000,16,all_ns,391.69,334.19,454.88,5
+"Java, parallel collector",tuned,1000000,16,cpu_ns,391.11,333.33,452.78,5
+"Java, parallel collector",tuned,1000000,16,del_ns,497.66,398.57,510.2,5
+"Java, parallel collector",tuned,1000000,16,get_found_ns,348.79,282.64,420.49,5
+"Java, parallel collector",tuned,1000000,16,get_missing_ns,210.2,201.32,285.94,5
+"Java, parallel collector",tuned,1000000,16,set_evict_ns,598.5,533.61,723.17,5
+"Java, parallel collector",tuned,1000000,16,set_new_ns,359.31,284.86,372.35,5
+"Java, parallel collector",tuned,1000000,16,set_replace_ns,339.64,304.06,417.04,5
+"Java, serial collector",standard,1000,16,all_ns,50.43,47.25,51.89,5
+"Java, serial collector",standard,1000,16,cpu_ns,50.92,48.19,52.93,5
+"Java, serial collector",standard,1000,16,del_ns,45.78,43.4,48.31,5
+"Java, serial collector",standard,1000,16,get_found_ns,55.59,51.62,56.67,5
+"Java, serial collector",standard,1000,16,get_missing_ns,37.09,36.33,38.39,5
+"Java, serial collector",standard,1000,16,set_evict_ns,58.77,55.04,61.66,5
+"Java, serial collector",standard,1000,16,set_new_ns,48.82,45.16,50.57,5
+"Java, serial collector",standard,1000,16,set_replace_ns,54.16,51.06,56.03,5
+"Java, serial collector",standard,10000,16,all_ns,80.0,75.47,84.78,5
+"Java, serial collector",standard,10000,16,cpu_ns,80.93,76.58,87.14,5
+"Java, serial collector",standard,10000,16,del_ns,91.97,88.6,99.93,5
+"Java, serial collector",standard,10000,16,get_found_ns,102.46,98.66,108.68,5
+"Java, serial collector",standard,10000,16,get_missing_ns,37.04,35.5,38.22,5
+"Java, serial collector",standard,10000,16,set_evict_ns,88.91,84.12,102.36,5
+"Java, serial collector",standard,10000,16,set_new_ns,62.32,60.24,63.8,5
+"Java, serial collector",standard,10000,16,set_replace_ns,91.15,83.77,95.55,5
+"Java, serial collector",standard,10000,1024,all_ns,305.25,281.81,316.49,5
+"Java, serial collector",standard,10000,1024,cpu_ns,306.06,286.11,320.75,5
+"Java, serial collector",standard,10000,1024,del_ns,275.23,259.82,305.36,5
+"Java, serial collector",standard,10000,1024,get_found_ns,348.37,327.95,357.79,5
+"Java, serial collector",standard,10000,1024,get_missing_ns,46.87,45.25,80.72,5
+"Java, serial collector",standard,10000,1024,set_evict_ns,308.89,263.87,673.12,5
+"Java, serial collector",standard,10000,1024,set_new_ns,217.41,212.33,225.19,5
+"Java, serial collector",standard,10000,1024,set_replace_ns,562.65,275.55,657.49,5
+"Java, serial collector",standard,10000,10240,all_ns,2071.71,1574.36,2205.33,5
+"Java, serial collector",standard,10000,10240,cpu_ns,2129.63,1606.06,2270.83,5
+"Java, serial collector",standard,10000,10240,del_ns,487.31,441.73,514.07,5
+"Java, serial collector",standard,10000,10240,get_found_ns,1262.13,1181.64,1286.91,5
+"Java, serial collector",standard,10000,10240,get_missing_ns,65.45,60.38,69.69,5
+"Java, serial collector",standard,10000,10240,set_evict_ns,3830.07,2786.82,4899.5,5
+"Java, serial collector",standard,10000,10240,set_new_ns,3621.01,2910.23,4259.64,5
+"Java, serial collector",standard,10000,10240,set_replace_ns,2705.08,2056.64,3082.54,5
+"Java, serial collector",standard,100000,16,all_ns,213.88,204.57,247.12,5
+"Java, serial collector",standard,100000,16,cpu_ns,216.67,207.41,254.76,5
+"Java, serial collector",standard,100000,16,del_ns,284.99,269.34,355.38,5
+"Java, serial collector",standard,100000,16,get_found_ns,298.71,275.1,316.42,5
+"Java, serial collector",standard,100000,16,get_missing_ns,99.15,84.24,114.93,5
+"Java, serial collector",standard,100000,16,set_evict_ns,236.71,209.69,289.44,5
+"Java, serial collector",standard,100000,16,set_new_ns,165.13,120.09,193.28,5
+"Java, serial collector",standard,100000,16,set_replace_ns,248.25,211.16,315.17,5
+"Java, serial collector",standard,1000000,16,all_ns,706.04,685.9,732.05,5
+"Java, serial collector",standard,1000000,16,cpu_ns,705.56,686.67,730.56,5
+"Java, serial collector",standard,1000000,16,del_ns,860.43,654.26,878.26,5
+"Java, serial collector",standard,1000000,16,get_found_ns,723.74,671.94,930.08,5
+"Java, serial collector",standard,1000000,16,get_missing_ns,370.63,256.66,386.76,5
+"Java, serial collector",standard,1000000,16,set_evict_ns,701.0,610.22,752.98,5
+"Java, serial collector",standard,1000000,16,set_new_ns,707.35,619.78,785.45,5
+"Java, serial collector",standard,1000000,16,set_replace_ns,974.47,808.62,1035.04,5
+"Java, serial collector",tuned,1000,16,all_ns,48.16,44.42,65.81,5
+"Java, serial collector",tuned,1000,16,cpu_ns,48.16,44.42,65.14,5
+"Java, serial collector",tuned,1000,16,del_ns,61.82,50.21,73.85,5
+"Java, serial collector",tuned,1000,16,get_found_ns,29.97,28.73,44.44,5
+"Java, serial collector",tuned,1000,16,get_missing_ns,24.06,23.91,33.79,5
+"Java, serial collector",tuned,1000,16,set_evict_ns,95.07,93.56,129.41,5
+"Java, serial collector",tuned,1000,16,set_new_ns,40.96,37.36,57.16,5
+"Java, serial collector",tuned,1000,16,set_replace_ns,36.36,31.55,53.44,5
+"Java, serial collector",tuned,10000,16,all_ns,63.48,60.63,88.98,5
+"Java, serial collector",tuned,10000,16,cpu_ns,63.37,60.61,89.54,5
+"Java, serial collector",tuned,10000,16,del_ns,85.05,80.64,112.5,5
+"Java, serial collector",tuned,10000,16,get_found_ns,38.98,35.48,55.42,5
+"Java, serial collector",tuned,10000,16,get_missing_ns,31.07,29.6,41.66,5
+"Java, serial collector",tuned,10000,16,set_evict_ns,133.76,128.57,183.64,5
+"Java, serial collector",tuned,10000,16,set_new_ns,48.58,47.33,74.16,5
+"Java, serial collector",tuned,10000,16,set_replace_ns,44.13,41.89,65.67,5
+"Java, serial collector",tuned,10000,1024,all_ns,449.87,333.06,503.55,5
+"Java, serial collector",tuned,10000,1024,cpu_ns,451.75,330.07,504.9,5
+"Java, serial collector",tuned,10000,1024,del_ns,475.17,343.54,555.12,5
+"Java, serial collector",tuned,10000,1024,get_found_ns,492.26,368.9,589.85,5
+"Java, serial collector",tuned,10000,1024,get_missing_ns,45.95,37.18,53.03,5
+"Java, serial collector",tuned,10000,1024,set_evict_ns,742.87,547.61,817.32,5
+"Java, serial collector",tuned,10000,1024,set_new_ns,409.67,325.17,525.05,5
+"Java, serial collector",tuned,10000,1024,set_replace_ns,411.5,346.6,552.21,5
+"Java, serial collector",tuned,10000,10240,all_ns,3778.04,3100.2,4043.21,5
+"Java, serial collector",tuned,10000,10240,cpu_ns,3800.0,3111.11,4066.67,5
+"Java, serial collector",tuned,10000,10240,del_ns,4521.2,3851.65,4850.09,5
+"Java, serial collector",tuned,10000,10240,get_found_ns,3691.03,3417.89,4655.93,5
+"Java, serial collector",tuned,10000,10240,get_missing_ns,71.44,55.09,105.27,5
+"Java, serial collector",tuned,10000,10240,set_evict_ns,5849.73,4456.6,6340.63,5
+"Java, serial collector",tuned,10000,10240,set_new_ns,4339.67,3525.88,4448.73,5
+"Java, serial collector",tuned,10000,10240,set_replace_ns,3613.66,3112.23,3972.55,5
+"Java, serial collector",tuned,100000,16,all_ns,115.36,107.16,127.39,5
+"Java, serial collector",tuned,100000,16,cpu_ns,115.56,107.29,127.38,5
+"Java, serial collector",tuned,100000,16,del_ns,150.22,139.66,157.6,5
+"Java, serial collector",tuned,100000,16,get_found_ns,85.05,81.99,96.04,5
+"Java, serial collector",tuned,100000,16,get_missing_ns,58.41,56.42,61.83,5
+"Java, serial collector",tuned,100000,16,set_evict_ns,209.86,191.28,256.49,5
+"Java, serial collector",tuned,100000,16,set_new_ns,90.26,84.29,123.7,5
+"Java, serial collector",tuned,100000,16,set_replace_ns,92.74,88.93,106.4,5
+"Java, serial collector",tuned,1000000,16,all_ns,354.0,335.98,455.66,5
+"Java, serial collector",tuned,1000000,16,cpu_ns,352.78,336.11,453.89,5
+"Java, serial collector",tuned,1000000,16,del_ns,440.66,403.87,564.86,5
+"Java, serial collector",tuned,1000000,16,get_found_ns,306.16,283.35,383.53,5
+"Java, serial collector",tuned,1000000,16,get_missing_ns,205.87,173.52,275.89,5
+"Java, serial collector",tuned,1000000,16,set_evict_ns,587.31,560.51,720.62,5
+"Java, serial collector",tuned,1000000,16,set_new_ns,323.53,280.8,406.43,5
+"Java, serial collector",tuned,1000000,16,set_replace_ns,302.61,281.41,382.49,5
+C++,standard,10000,1024,bytes_per_entry,1224.5,1224.5,1224.5,1
+C++,standard,10000,10240,bytes_per_entry,10440.5,10440.5,10440.5,1
+C++,standard,100000,16,bytes_per_entry,221.9,221.9,221.9,1
+C++,tuned,10000,1024,bytes_per_entry,1157.5,1157.5,1157.5,1
+C++,tuned,10000,10240,bytes_per_entry,11013.7,11013.7,11013.7,1
+C++,tuned,100000,16,bytes_per_entry,69.3,69.3,69.3,1
+Java,standard,10000,1024,bytes_per_entry,1142.6,1142.6,1142.6,1
+Java,standard,10000,10240,bytes_per_entry,10358.6,10358.6,10358.6,1
+Java,standard,100000,16,bytes_per_entry,138.5,138.5,138.5,1
+Java,tuned,10000,1024,bytes_per_entry,1157.3,1157.3,1157.3,1
+Java,tuned,10000,10240,bytes_per_entry,11013.3,11013.3,11013.3,1
+Java,tuned,100000,16,bytes_per_entry,69.3,69.3,69.3,1
+"Java, compact headers",standard,10000,1024,bytes_per_entry,1134.6,1134.6,1134.6,1
+"Java, compact headers",standard,10000,10240,bytes_per_entry,10350.6,10350.6,10350.6,1
+"Java, compact headers",standard,100000,16,bytes_per_entry,130.5,130.5,130.5,1
+"Java, compact headers",tuned,10000,1024,bytes_per_entry,1157.3,1157.3,1157.3,1
+"Java, compact headers",tuned,10000,10240,bytes_per_entry,11013.3,11013.3,11013.3,1
+"Java, compact headers",tuned,100000,16,bytes_per_entry,69.3,69.3,69.3,1
