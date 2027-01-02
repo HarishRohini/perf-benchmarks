@@ -2,7 +2,7 @@
 
 The same in-memory key-value store, written in C++20 and Java 25, and compared on speed, CPU and memory while limited to 64 MB.
 
-**Status:** steps 1 to 4 of 5 are done. The stores, both TCP servers and the load client pass their tests, and the [direct benchmark results](results/direct.md) are in. The timed runs over TCP and under the 64 MB limit are next.
+**Status:** all five steps are done. The [README](README.md) has the findings. This file records the design, what was predicted, and [what changed along the way](#what-changed-along-the-way).
 
 ## What gets built
 
@@ -12,7 +12,7 @@ The same in-memory key-value store, written in C++20 and Java 25, and compared o
 │ same traffic │           │ read request → store → reply │
 │ every time   │ ◄──────── │ limited to 64 MB by Docker   │
 └──────┬───────┘           └──────────────▲───────────────┘
-       └─── reads CPU and memory use ─────┘
+       └── a script reads CPU and memory ─┘
 ```
 
 - **Server:** one thread runs an event loop that handles every connection, so locking plays no part in the comparison. It waits for connections with data, reads them, runs each complete request and sends the replies. C++ uses `epoll` directly, and Java uses an NIO `Selector`, which uses `epoll` on Linux. Neither uses a networking library.
@@ -143,7 +143,7 @@ One setting changes at a time, rather than testing every combination. Each run i
 
 ## What to expect
 
-These are predictions to test, not results. The direct benchmark has already changed the picture in two ways:
+These were written before the 64 MB runs. The [README](README.md#what-i-got-wrong) says how they turned out. The direct benchmark had already changed the picture in two ways:
 
 - For 16-byte values, the ordinary C++ store takes more memory per entry than the ordinary Java one (222 bytes against 138). That leaves out the JVM's own memory, so the first prediction below is now in doubt until the 64 MB runs.
 - The tuned stores first used fixed 64-byte slots, which split a 10 KB value into about 170 pieces and made them about three times slower than the ordinary stores. The slot size is now set at startup to fit a typical entry. This suits traffic where most values are a similar size; widely mixed sizes would waste space or split values.
@@ -155,6 +155,15 @@ The original predictions:
 - Requests per second come out close, because most of the time goes on the network.
 - Java's slowest responses are worse, above all when memory is nearly full.
 - Java uses more CPU per request when memory is tight, because it collects garbage more often.
+
+## What changed along the way
+
+- **A third set of Java results:** Java with its own default settings, and Java "set up for 64 MB", which uses a larger heap, compact object headers and only the lighter of its two compilers. The heavier compiler's bursts of memory use got the container killed.
+- **Collectors are compared in 512 MB, not 64 MB:** with 800,000 entries, nothing but SETs, and a 300 MB heap. The first versions of this test were too short for some collectors to run at all, so it was made longer.
+- **Extra condition:** 16 requests in flight on each connection, for top speed only. It shows the store more clearly, because less of the time goes on the network.
+- **Memory allocated per request** comes from a separate run with more requests, so that Java collects often enough to measure it.
+- **A fix to the ordinary C++ store:** replacing a value with a smaller one kept the larger buffer, so memory crept up with mixed value sizes. It now gives the memory back. Runs with equal-sized values never took that path.
+- **Extra bytes per entry** comes from the direct benchmark, and allocator waste in C++ shows only as growth over time.
 
 ## Checked before writing this plan
 
@@ -171,13 +180,13 @@ perf-benchmarks/
     ├── README.md     how to run it, and the results
     ├── cpp/          both C++ stores and the server
     ├── java/         both Java stores and the server
-    ├── load-client/  sends the traffic, times replies, reads CPU and memory
+    ├── load-client/  sends the traffic and times and checks every reply
     ├── tests/        test cases shared by both languages
-    ├── scripts/      build, run and draw charts
+    ├── scripts/      build, run, read CPU and memory, draw charts
     └── results/      raw numbers, charts and machine details
 ```
 
-Running it will need only Docker, so it should work on a Mac as well as Linux. The numbers will differ from one machine to another, so compare results from the same machine.
+Running it needs only Docker, plus Python for the report. It has only been run on Linux so far, but should work on a Mac too. The numbers will differ from one machine to another, so compare results from the same machine.
 
 ## Build order
 
@@ -187,7 +196,7 @@ Each step is pushed to `main` once its tests pass.
 2. **Done:** the direct benchmark, with no network. Run it with `scripts/bench.sh`
 3. **Done:** the two TCP servers, checked by one shared set of protocol tests, which `scripts/test.sh` also runs
 4. **Done:** the load client, which checks every reply it times, with tests of its own
-5. The full runs, charts and a README with the results
+5. **Done:** the full runs, charts and a README with the results. Run them with `scripts/bench_tcp.sh`, then `python3 scripts/report.py`
 
 ## Left out of this round
 

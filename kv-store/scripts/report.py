@@ -182,7 +182,7 @@ def main():
             "Identical traffic over more keys than any version can hold. Each version is filled to 95% of its limit, and a key that is not found is then stored.\n",
             table(["Version", *SIZES.values()], by_version(lambda v: [f"{r['hits'][v][s]['hit_rate']:.1%}" for s in SIZES]))]
     bar_panels("entries.svg", "Entries held in 64 MB", "More is better. Each panel has its own scale.",
-               {f"{name} values": {v: capacity[v][s]["entries"] for v in VERSIONS} for s, name in SIZES.items()}, VERSIONS, num)
+               {f"{name.replace(' bytes', '-byte')} values": {v: capacity[v][s]["entries"] for v in VERSIONS} for s, name in SIZES.items()}, VERSIONS, num)
 
     counts = ", ".join(f"{num(speed['entries'][s])} entries of {name}" for s, name in SIZES.items())
     out += ["## Speed\n", f"Every version holds the same number of entries here: {counts}.\n", "### Most requests per second\n",
@@ -214,7 +214,7 @@ def main():
     jobs = ["serving", "collecting", "compiling", "other"]
     out += ["## CPU\n", "At the fixed rates above, in 64 MB. CPU time per request, in microseconds:\n",
             table(["Version", *SIZES.values()], by_version(lambda v: [cells("base", s, lambda x: paced(x)["cpu_us"], versions=[v])[0] for s in SIZES])),
-            "With 16-byte values, by who used it. The program's own share and the operating system's share add up to the total, and so do the four jobs:\n",
+            "With 16-byte values, by who used it. The program's own share and the operating system's share add up to about the total, and so do the four jobs. Each cell is its own middle result, so the sums are not exact:\n",
             table(["Version", "Own code", "Operating system", "Serving requests", "Collecting garbage", "Compiling", "Other threads", "Cores used", "Context switches per 1,000 requests"],
                   by_version(lambda v: [smart(middle("base", 16, v, get)) for get in
                                         [lambda x: paced(x)["user_us"], lambda x: paced(x)["system_us"],
@@ -256,11 +256,11 @@ def main():
     done = {s: [x for x in r["collectors"] if x["setup"] == s and "failed" not in x] for s in setups}
     out += ["## Java's pauses\n", "In 64 MB at full speed, for each run of 3 seconds. Times in milliseconds:\n",
             table(["Version", "Value size", "Pauses", "Total", "p99", "Longest", "Share of time paused"], [[v, SIZES[s], *gc_cells([x["top"]["gc"] for x in runs("base", s, v)])] for v in javas for s in SIZES]),
-            "### Which collector?\n", "A bigger test for Java's garbage collectors: 800,000 small entries in the standard store, with 512 MB and a 300 MB heap, at 40,000 requests per second for 5 seconds. Response times in microseconds:\n",
-            table(["Setup", "p50", "p99", "p99.9", "Worst", "CPU per request", "Memory in use, MB", "Longest pause, ms"],
+            "### Which collector?\n", "A bigger test for Java's garbage collectors: 800,000 small entries in the standard store, with 512 MB and a 300 MB heap, at 70,000 SETs per second for 50 seconds. Response times in microseconds:\n",
+            table(["Setup", "p50", "p99", "p99.9", "Worst", "CPU per request", "Memory in use, MB", "Collections", "Longest pause, ms"],
                   [[s, *([spread([x["us"][p] for x in done[s]]) for p in ("p50", "p99", "p99.9", "max")] + [smart(statistics.median(x["cpu_us"] for x in done[s])),
-                         mb(statistics.median(x["resident"] for x in done[s])), smart(statistics.median(x["gc"]["longest_ms"] for x in done[s])) if "Java" in s else "-"]
-                         if done[s] else ["failed"] * 7)] for s in setups])]
+                         mb(statistics.median(x["resident"] for x in done[s])), num(statistics.median(x["gc"]["collections"] for x in done[s])) if "Java" in s else "-", smart(statistics.median(x["gc"]["longest_ms"] for x in done[s])) if "Java" in s else "-"]
+                         if done[s] else ["failed"] * 8)] for s in setups])]
     e = r["effort"]
     out += ["## Size and effort\n",
             table(["", "C++", "Java"], [

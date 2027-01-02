@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 324" width="960" height="324" role="img" aria-label="Response times with 16-byte values, in microseconds" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="960" height="324" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Response times with 16-byte values, in microseconds</text>
+<text x="24.0" y="56.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Lower is better. 43,724 requests per second, in 64 MB. Each panel has its own scale.</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">C++</text>
+<rect x="87.6" y="74" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="105.6" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Java</text>
+<text x="212.0" y="138.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">C++ standard</text>
+<text x="212.0" y="168.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Java standard</text>
+<text x="212.0" y="198.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Java standard, set up for 64 MB</text>
+<text x="212.0" y="228.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">C++ tuned</text>
+<text x="212.0" y="258.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Java tuned</text>
+<text x="212.0" y="288.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Java tuned, set up for 64 MB</text>
+<text x="222.0" y="112.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Typical (p50)</text>
+<line x1="222.0" y1="120.0" x2="222.0" y2="300.0" stroke="#e6e6e6" stroke-width="1"/>
+<path d="M222.0 124.0h146.3a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#257de0"/>
+<text x="378.3" y="138.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">25.1</text>
+<path d="M222.0 154.0h141.5a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#f47230"/>
+<text x="373.5" y="168.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">24.3</text>
+<path d="M222.0 184.0h138.6a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#f47230"/>
+<text x="370.6" y="198.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">23.8</text>
+<path d="M222.0 214.0h141.5a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#257de0"/>
+<text x="373.5" y="228.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">24.3</text>
+<path d="M222.0 244.0h132.6a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#f47230"/>
+<text x="364.6" y="258.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">22.8</text>
+<path d="M222.0 274.0h149.3a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H222.0z" fill="#f47230"/>
+<text x="381.3" y="288.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">25.6</text>
+<text x="471.3" y="112.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Slowest 1% (p99)</text>
+<line x1="471.3" y1="120.0" x2="471.3" y2="300.0" stroke="#e6e6e6" stroke-width="1"/>
+<path d="M471.3 124.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H471.3z" fill="#257de0"/>
+<text x="478.3" y="138.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">77.8</text>
+<path d="M471.3 154.0h149.3a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H471.3z" fill="#f47230"/>
+<text x="630.7" y="168.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">56,099</text>
+<path d="M471.3 184.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H471.3z" fill="#f47230"/>
+<text x="478.3" y="198.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">166</text>
+<path d="M471.3 214.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H471.3z" fill="#257de0"/>
+<text x="478.3" y="228.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">64.5</text>
+<path d="M471.3 244.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H471.3z" fill="#f47230"/>
+<text x="478.3" y="258.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">71.7</text>
+<path d="M471.3 274.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H471.3z" fill="#f47230"/>
+<text x="478.3" y="288.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">114</text>
+<text x="720.7" y="112.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Slowest 0.1% (p99.9)</text>
+<line x1="720.7" y1="120.0" x2="720.7" y2="300.0" stroke="#e6e6e6" stroke-width="1"/>
+<path d="M720.7 124.0h0.8a0.8246108937315918 0.8246108937315918 0 0 1 0.8246108937315918 0.8246108937315918v18.4a0.8246108937315918 0.8246108937315918 0 0 1 -0.8246108937315918 0.8246108937315918H720.7z" fill="#257de0"/>
+<text x="728.3" y="138.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">778</text>
+<path d="M720.7 154.0h149.3a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H720.7z" fill="#f47230"/>
+<text x="880.0" y="168.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">72,352</text>
+<path d="M720.7 184.0h9.6a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4H720.7z" fill="#f47230"/>
+<text x="740.3" y="198.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">6,422</text>
+<path d="M720.7 214.0h0.6a0.5729466849661677 0.5729466849661677 0 0 1 0.5729466849661677 0.5729466849661677v18.9a0.5729466849661677 0.5729466849661677 0 0 1 -0.5729466849661677 0.5729466849661677H720.7z" fill="#257de0"/>
+<text x="727.8" y="228.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">541</text>
+<path d="M720.7 244.0h0.5a0.5 0.5 0 0 1 0.5 0.5v19.0a0.5 0.5 0 0 1 -0.5 0.5H720.7z" fill="#f47230"/>
+<text x="727.7" y="258.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">344</text>
+<path d="M720.7 274.0h1.5a1.4583808443109607 1.4583808443109607 0 0 1 1.4583808443109607 1.4583808443109607v17.1a1.4583808443109607 1.4583808443109607 0 0 1 -1.4583808443109607 1.4583808443109607H720.7z" fill="#f47230"/>
+<text x="729.6" y="288.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">1,376</text>
+</svg>

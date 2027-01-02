@@ -27,7 +27,13 @@ public:
         if (auto found = index_.find(key); found != index_.end()) {
             Entry& entry = *found->second;
             data_bytes_ -= entry.value.size();
-            entry.value.assign(value);
+            // assign() alone never gives memory back, so a value that was once large would stay large.
+            const std::size_t room = entry.value.capacity();
+            if (value.size() > room || value.size() < room / 2) {
+                entry.value = std::string(value);
+            } else {
+                entry.value.assign(value);
+            }
             data_bytes_ += value.size();
             entries_.splice(entries_.begin(), entries_, found->second);
         } else {

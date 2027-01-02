@@ -243,7 +243,7 @@ def read_gc(text, seconds, requests):
     allocated = sum(max(0, nxt[0] - prev[1]) for prev, nxt in zip(heap, heap[1:]))
     return {"pauses": len(pauses), "total_ms": sum(pauses), "share": sum(pauses) / 1000 / seconds,
             "p99_ms": pauses[max(0, -(-len(pauses) * 99 // 100) - 1)] if pauses else 0, "longest_ms": pauses[-1] if pauses else 0,
-            "collections": len(heap), "allocated_per_request": allocated / requests}
+            "collections": len(set(re.findall(r"GC\((\d+)\)", text))), "allocated_per_request": allocated / requests}
 
 
 # --- Stages ---
@@ -376,18 +376,19 @@ def hits_stage():
 
 
 def collectors_stage(repeats):
-    """A larger store, 800,000 small entries in 512 MB, because longer pauses need more to look through."""
+    """A larger store, 800,000 small entries in 512 MB, because longer pauses need more to look through.
+    Every request is a SET, for 50 seconds, so that every collector has to collect more than once."""
     saved, n = [], 800_000
     setups = {"C++ standard": None, **{f"Java, {name}": ["-Xmx300m", NEW_BEST, f"-XX:+Use{flag}GC"] for name, flag in
               [("serial", "Serial"), ("parallel", "Parallel"), ("G1", "G1"), ("Shenandoah", "Shenandoah"), ("ZGC", "Z")]}}
     for repeat in range(min(repeats, 3)):
         for name, java in setups.items():
-            traffic = dict(keys=n * 5 // 4, value=16)
+            traffic = dict(keys=n * 5 // 4, value=16, gets=0)
             try:
                 with Server("Java standard" if java else "C++ standard", n, 16, 512, java=java or ()) as s:
                     must(load("preload", s.port, keys=n * 5 // 4, value=16))
                     must(load("run", s.port, seconds=secs(4), **traffic))
-                    saved.append({"setup": name, **measured(s, seconds=secs(5), rate=40_000, **traffic)})
+                    saved.append({"setup": name, **measured(s, seconds=secs(50), rate=70_000, **traffic)})
             except RuntimeError as e:
                 saved.append({"setup": name, "failed": str(e)})
         log("collectors: repeat", repeat + 1)
